@@ -1,0 +1,61 @@
+contacts = {}
+
+def add_contact(name, phone="", email=""):
+    if name in contacts:
+        print(f"Contact '{name}' already exists.")
+        return
+    contacts[name] = {"phone": phone, "email": email}
+    print(f"Added: {name}")
+
+def edit_contact(name, phone=None, email=None):
+    if name not in contacts:
+        print(f"Contact '{name}' not found.")
+        return
+    if phone is not None:
+        contacts[name]["phone"] = phone
+    if email is not None:
+        contacts[name]["email"] = email
+    print(f"Updated: {name}")
+
+def delete_contact(name):
+    if name in contacts:
+        del contacts[name]
+        print(f"Deleted: {name}")
+    else:
+        print(f"Contact '{name}' not found.")
+
+def search_contact(query):
+    query = query.lower()
+    results = {
+        name: info for name, info in contacts.items()
+        if query in name.lower()
+        or query in info["phone"]
+        or query in info["email"].lower()
+    }
+    return results
+
+def list_contacts():
+    if not contacts:
+        print("No contacts.")
+        return
+    for name, info in sorted(contacts.items()):
+        print(f"{name} | {info['phone']} | {info['email']}")
+
+# --- Demo ---
+add_contact("Alice Tan",  phone="+65 9123 4567", email="alice@example.com")
+add_contact("Bob Lim",    phone="+65 8234 5678", email="bob@example.com")
+add_contact("Clara Ng",   phone="+65 9345 6789", email="clara@example.com")
+
+print("\n-- All contacts --")
+list_contacts()
+
+print("\n-- Search: 'alice' --")
+print(search_contact("alice"))
+
+edit_contact("Bob Lim", phone="+65 9999 0000")
+print("\n-- After editing Bob --")
+list_contacts()
+
+delete_contact("Clara Ng")
+print("\n-- After deleting Clara --")
+list_contacts()
